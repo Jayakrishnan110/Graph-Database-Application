@@ -11,7 +11,7 @@ components and finished products.
 - **Live demo:** https://graph-database-application-ruby.vercel.app
 - **API:** https://graph-database-application-br7y.onrender.com
 - **Repository:** https://github.com/Jayakrishnan110/Graph-Database-Application
-- **Screen recording:** _add your video link here_
+- **Screen recording:** shared directly with the review team
 
 > The API is hosted on Render's free tier, which sleeps after ~15 minutes of
 > inactivity. The first request after an idle period takes 30–50 seconds while
@@ -45,6 +45,7 @@ Try the API directly — these are live traversals, not fixtures:
 - [Error handling](#error-handling)
 - [Deployment](#deployment)
 - [Trade-offs and future work](#trade-offs-and-future-work)
+- [Licence](#licence)
 
 ---
 
