@@ -8,9 +8,22 @@ models those dependencies as a property graph and lets a non-technical user walk
 them: pick a disruption, and watch it propagate through supplier tiers,
 components and finished products.
 
-- **Live demo:** _add your Vercel URL here_
-- **API:** _add your Render/Railway URL here_
+- **Live demo:** https://graph-database-application-ruby.vercel.app
+- **API:** https://graph-database-application-br7y.onrender.com
+- **Repository:** https://github.com/Jayakrishnan110/Graph-Database-Application
 - **Screen recording:** _add your video link here_
+
+> The API is hosted on Render's free tier, which sleeps after ~15 minutes of
+> inactivity. The first request after an idle period takes 30–50 seconds while
+> the instance wakes; the UI shows a retry state rather than hanging. Worth
+> loading the demo once and giving it a moment before walking through it.
+
+Try the API directly — these are live traversals, not fixtures:
+[`/api/health`](https://graph-database-application-br7y.onrender.com/api/health) ·
+[`/api/dashboard`](https://graph-database-application-br7y.onrender.com/api/dashboard) ·
+[`/api/risks/risk_004/impact?depth=0`](https://graph-database-application-br7y.onrender.com/api/risks/risk_004/impact?depth=0) vs
+[`?depth=1`](https://graph-database-application-br7y.onrender.com/api/risks/risk_004/impact?depth=1)
+— the same query, one parameter apart, going from 0 affected products to 12.
 
 ---
 
@@ -678,19 +691,44 @@ risk has no path to any product within N supplier tiers"), and **error**.
 ## Deployment
 
 ```
-Vercel (Next.js)  ──HTTPS──▶  Render / Railway (Express)  ──Bolt+TLS──▶  CognoDB Cloud
+  graph-database-application-ruby.vercel.app        (Next.js on Vercel)
+                        │
+                        │ HTTPS
+                        ▼
+  graph-database-application-br7y.onrender.com      (Express on Render)
+                        │
+                        │ Bolt + TLS
+                        ▼
+  db-c39aa286.bravo.databases.cognodb.com           (CognoDB Cloud)
 ```
 
-**Frontend (Vercel)** — root directory `client`, framework preset Next.js. Set
-`NEXT_PUBLIC_API_URL` to the deployed API URL.
+Both halves deploy from the same repository; each platform is pointed at its own
+subdirectory, which is the only monorepo-specific configuration needed.
 
-**Backend (Render / Railway)** — root directory `server`, build `npm install`,
-start `npm start`. Set `COGNODB_URI`, `COGNODB_USERNAME`, `COGNODB_PASSWORD`,
-`NODE_ENV=production`, and `CLIENT_URL` to the deployed frontend origin — CORS
-allows only the origins listed there.
+**Frontend (Vercel)** — root directory `client`, framework preset Next.js. One
+variable: `NEXT_PUBLIC_API_URL`, set to the API origin. It is compiled into the
+bundle, so it has to exist before the first build rather than being added after.
 
-Seed the database once from your machine (`npm run seed` with production
-credentials in `server/.env`); there is no need to run the seeder on the host.
+**Backend (Render)** — root directory `server`, build `npm install`, start
+`npm start`, health check `/api/live`. Five variables: `COGNODB_URI`,
+`COGNODB_USERNAME`, `COGNODB_PASSWORD`, `NODE_ENV=production`, and `CLIENT_URL`
+set to the deployed frontend origin.
+
+Two details that are easy to get wrong:
+
+- The health check points at `/api/live`, not `/api/health`. `/api/health`
+  reports database connectivity and returns **503** when the graph is briefly
+  unreachable — a platform health check would read that as a dead container and
+  restart a perfectly healthy process. `/api/live` only asserts that the process
+  is serving.
+- `CLIENT_URL` is enforced exactly in production. The development allowance for
+  any `localhost` port exists because Next.js silently moves to the next free
+  port when 3000 is taken, and a CORS rejection in the browser is
+  indistinguishable from an outage — but that leniency stops at `NODE_ENV=production`.
+
+The database is seeded once from a developer machine (`npm run seed` with
+production credentials in `server/.env`). The seeder never runs on the host:
+both deployments are read-only clients of the same CognoDB instance.
 
 ---
 
