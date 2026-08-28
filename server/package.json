@@ -5,9 +5,12 @@
   "description": "SupplyGraph API — Express + CognoDB (openCypher) supply-chain risk service",
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=18.18.0" },
+  "engines": {
+    "node": ">=18.18.0"
+  },
   "scripts": {
     "dev": "node --watch src/server.js",
+    "build": "echo \"No build step: the API runs directly from src/\"",
     "start": "node src/server.js",
     "seed": "node scripts/seed.js",
     "clear": "node scripts/clearDatabase.js",
