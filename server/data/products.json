@@ -1,0 +1,136 @@
+[
+  {
+    "id": "prod_001", "name": "SmartHome Hub Pro", "sku": "SH-100", "price": 149, "category": "Consumer Electronics",
+    "parts": [
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_002", "quantity": 1, "critical": true },
+      { "part": "part_003", "quantity": 1, "critical": true },
+      { "part": "part_005", "quantity": 1, "critical": false },
+      { "part": "part_007", "quantity": 1, "critical": false },
+      { "part": "part_011", "quantity": 1, "critical": false },
+      { "part": "part_026", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_002", "name": "Industrial Sensor Gateway", "sku": "ISG-400", "price": 899, "category": "Industrial",
+    "parts": [
+      { "part": "part_001", "quantity": 2, "critical": true },
+      { "part": "part_009", "quantity": 1, "critical": true },
+      { "part": "part_021", "quantity": 4, "critical": true },
+      { "part": "part_010", "quantity": 1, "critical": false },
+      { "part": "part_018", "quantity": 1, "critical": true },
+      { "part": "part_007", "quantity": 2, "critical": false },
+      { "part": "part_012", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_003", "name": "Edge Camera Mini", "sku": "ECM-120", "price": 229, "category": "Consumer Electronics",
+    "parts": [
+      { "part": "part_004", "quantity": 1, "critical": true },
+      { "part": "part_017", "quantity": 1, "critical": true },
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_002", "quantity": 1, "critical": false },
+      { "part": "part_005", "quantity": 1, "critical": false },
+      { "part": "part_011", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_004", "name": "EV Charging Controller", "sku": "EVC-700", "price": 1290, "category": "Automotive",
+    "parts": [
+      { "part": "part_029", "quantity": 2, "critical": true },
+      { "part": "part_022", "quantity": 3, "critical": true },
+      { "part": "part_018", "quantity": 1, "critical": true },
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_013", "quantity": 1, "critical": false },
+      { "part": "part_016", "quantity": 1, "critical": false },
+      { "part": "part_027", "quantity": 2, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_005", "name": "Warehouse Scanner X1", "sku": "WSX-1", "price": 649, "category": "Logistics",
+    "parts": [
+      { "part": "part_028", "quantity": 1, "critical": true },
+      { "part": "part_006", "quantity": 1, "critical": true },
+      { "part": "part_002", "quantity": 1, "critical": true },
+      { "part": "part_016", "quantity": 1, "critical": false },
+      { "part": "part_015", "quantity": 1, "critical": false },
+      { "part": "part_011", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_006", "name": "Home Gateway Lite", "sku": "HGL-50", "price": 89, "category": "Consumer Electronics",
+    "parts": [
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_002", "quantity": 1, "critical": true },
+      { "part": "part_010", "quantity": 1, "critical": false },
+      { "part": "part_025", "quantity": 2, "critical": false },
+      { "part": "part_011", "quantity": 1, "critical": false },
+      { "part": "part_023", "quantity": 4, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_007", "name": "Fleet Telematics Unit", "sku": "FTU-300", "price": 410, "category": "Automotive",
+    "parts": [
+      { "part": "part_009", "quantity": 1, "critical": true },
+      { "part": "part_019", "quantity": 1, "critical": true },
+      { "part": "part_020", "quantity": 1, "critical": false },
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_013", "quantity": 1, "critical": false },
+      { "part": "part_025", "quantity": 2, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_008", "name": "Smart Energy Meter", "sku": "SEM-220", "price": 175, "category": "Energy",
+    "parts": [
+      { "part": "part_003", "quantity": 1, "critical": true },
+      { "part": "part_022", "quantity": 1, "critical": true },
+      { "part": "part_008", "quantity": 1, "critical": false },
+      { "part": "part_016", "quantity": 1, "critical": false },
+      { "part": "part_024", "quantity": 1, "critical": false },
+      { "part": "part_011", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_009", "name": "Retail Display Terminal", "sku": "RDT-900", "price": 1150, "category": "Retail",
+    "parts": [
+      { "part": "part_016", "quantity": 2, "critical": true },
+      { "part": "part_015", "quantity": 1, "critical": true },
+      { "part": "part_005", "quantity": 2, "critical": true },
+      { "part": "part_030", "quantity": 1, "critical": true },
+      { "part": "part_018", "quantity": 1, "critical": false },
+      { "part": "part_014", "quantity": 6, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_010", "name": "Cold Chain Logger", "sku": "CCL-60", "price": 320, "category": "Logistics",
+    "parts": [
+      { "part": "part_021", "quantity": 2, "critical": true },
+      { "part": "part_006", "quantity": 1, "critical": true },
+      { "part": "part_008", "quantity": 1, "critical": false },
+      { "part": "part_001", "quantity": 1, "critical": true },
+      { "part": "part_011", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_011", "name": "Building Access Panel", "sku": "BAP-210", "price": 540, "category": "Building Systems",
+    "parts": [
+      { "part": "part_030", "quantity": 1, "critical": true },
+      { "part": "part_015", "quantity": 1, "critical": true },
+      { "part": "part_016", "quantity": 1, "critical": false },
+      { "part": "part_010", "quantity": 1, "critical": false },
+      { "part": "part_018", "quantity": 1, "critical": false },
+      { "part": "part_013", "quantity": 1, "critical": false }
+    ]
+  },
+  {
+    "id": "prod_012", "name": "Portable Diagnostic Reader", "sku": "PDR-15", "price": 760, "category": "Medical",
+    "parts": [
+      { "part": "part_004", "quantity": 1, "critical": true },
+      { "part": "part_017", "quantity": 1, "critical": true },
+      { "part": "part_006", "quantity": 1, "critical": true },
+      { "part": "part_005", "quantity": 1, "critical": false },
+      { "part": "part_026", "quantity": 1, "critical": false },
+      { "part": "part_027", "quantity": 1, "critical": false }
+    ]
+  }
+]

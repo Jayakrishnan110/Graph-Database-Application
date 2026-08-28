@@ -1,0 +1,8 @@
+[
+  { "id": "cat_semi",   "name": "Semiconductors" },
+  { "id": "cat_conn",   "name": "Connectivity" },
+  { "id": "cat_power",  "name": "Power & Energy" },
+  { "id": "cat_optics", "name": "Optics & Imaging" },
+  { "id": "cat_mech",   "name": "Mechanical" },
+  { "id": "cat_inter",  "name": "Interconnect" }
+]

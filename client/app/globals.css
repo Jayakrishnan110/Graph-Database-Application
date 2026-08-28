@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Numbers in tables and stat tiles must not jitter as values change. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-canvas;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+
+  .card-header {
+    @apply flex items-start justify-between gap-4 border-b border-line-subtle px-5 py-4;
+  }
+
+  .card-body {
+    @apply px-5 py-4;
+  }
+
+  .label-eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-wider text-ink-faint;
+  }
+
+  .link-quiet {
+    @apply text-ink-muted underline-offset-4 transition-colors hover:text-brand-700 hover:underline;
+  }
+
+  /* Horizontal scroll is contained per-element; the page body never scrolls sideways. */
+  .scroll-x {
+    @apply overflow-x-auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   React Flow overrides — the library ships an opinionated blue theme that
+   clashes with the palette above.
+   -------------------------------------------------------------------------- */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls {
+  @apply overflow-hidden rounded-lg border border-line bg-surface shadow-card;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.react-flow__controls-button {
+  @apply border-b border-line-subtle bg-surface text-ink-muted transition-colors hover:bg-canvas;
+  width: 28px;
+  height: 28px;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+
+.react-flow__edge-path {
+  stroke: #C3C9D4;
+  stroke-width: 1.5;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #4F46E5;
+  stroke-width: 2;
+}
+
+.react-flow__edge-text {
+  font-size: 9px;
+  fill: #8B96A8;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.react-flow__edge-textbg {
+  fill: #F6F7F9;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}

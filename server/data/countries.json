@@ -1,0 +1,12 @@
+[
+  { "code": "TW", "name": "Taiwan",         "region": "East Asia",       "riskScore": 72 },
+  { "code": "CN", "name": "China",          "region": "East Asia",       "riskScore": 68 },
+  { "code": "KR", "name": "South Korea",    "region": "East Asia",       "riskScore": 41 },
+  { "code": "JP", "name": "Japan",          "region": "East Asia",       "riskScore": 24 },
+  { "code": "MY", "name": "Malaysia",       "region": "Southeast Asia",  "riskScore": 45 },
+  { "code": "VN", "name": "Vietnam",        "region": "Southeast Asia",  "riskScore": 39 },
+  { "code": "SG", "name": "Singapore",      "region": "Southeast Asia",  "riskScore": 26 },
+  { "code": "DE", "name": "Germany",        "region": "Europe",          "riskScore": 15 },
+  { "code": "US", "name": "United States",  "region": "North America",   "riskScore": 18 },
+  { "code": "MX", "name": "Mexico",         "region": "North America",   "riskScore": 47 }
+]

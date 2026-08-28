@@ -1,0 +1,24 @@
+# Render blueprint for the SupplyGraph API.
+# The frontend deploys separately on Vercel with root directory `client`.
+services:
+  - type: web
+    name: supplygraph-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set these in the Render dashboard — never commit real values.
+      - key: COGNODB_URI
+        sync: false
+      - key: COGNODB_USERNAME
+        sync: false
+      - key: COGNODB_PASSWORD
+        sync: false
+      # Comma-separated list of allowed frontend origins.
+      - key: CLIENT_URL
+        sync: false

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "risk_001",
+    "title": "Semiconductor Fabrication Slowdown",
+    "type": "PRODUCTION",
+    "severity": "HIGH",
+    "status": "ACTIVE",
+    "startedOn": "2025-11-04",
+    "description": "Foundry capacity in East Asia reduced by extended maintenance and a shortage of advanced packaging slots, delaying wafer starts for logic and mixed-signal devices.",
+    "countries": ["TW", "KR"]
+  },
+  {
+    "id": "risk_002",
+    "title": "Regional Earthquake - East Asia",
+    "type": "NATURAL_DISASTER",
+    "severity": "CRITICAL",
+    "status": "ACTIVE",
+    "startedOn": "2026-01-18",
+    "description": "A magnitude 6.8 earthquake has interrupted power and cleanroom operations at several fabrication and optics sites, with recovery estimated in weeks rather than days.",
+    "countries": ["TW", "JP"]
+  },
+  {
+    "id": "risk_003",
+    "title": "Shipping Capacity Disruption - Strait of Malacca",
+    "type": "LOGISTICS",
+    "severity": "HIGH",
+    "status": "ACTIVE",
+    "startedOn": "2026-02-02",
+    "description": "Container capacity out of regional transhipment hubs is heavily constrained, adding two to three weeks to sea freight and pushing volume onto costly air routes.",
+    "countries": ["SG", "MY"]
+  },
+  {
+    "id": "risk_004",
+    "title": "Export Control Restrictions",
+    "type": "GEOPOLITICAL",
+    "severity": "MEDIUM",
+    "status": "ACTIVE",
+    "startedOn": "2025-09-22",
+    "description": "New licensing requirements apply to selected electronic components and materials, introducing approval delays and re-qualification work for affected suppliers.",
+    "countries": ["CN"]
+  },
+  {
+    "id": "risk_005",
+    "title": "Regional Power Shortage",
+    "type": "ENERGY",
+    "severity": "MEDIUM",
+    "status": "ACTIVE",
+    "startedOn": "2026-01-06",
+    "description": "Industrial load shedding is limiting factory output to reduced shifts across several manufacturing provinces, lowering effective throughput.",
+    "countries": ["VN", "CN"]
+  },
+  {
+    "id": "risk_006",
+    "title": "Typhoon Season Port Closures",
+    "type": "WEATHER",
+    "severity": "MEDIUM",
+    "status": "MONITORING",
+    "startedOn": "2025-08-11",
+    "description": "Seasonal storm activity is intermittently closing major container ports, creating unpredictable multi-day gaps in outbound shipments.",
+    "countries": ["TW", "JP"]
+  },
+  {
+    "id": "risk_007",
+    "title": "Battery Material Price Shock",
+    "type": "MATERIALS",
+    "severity": "MEDIUM",
+    "status": "ACTIVE",
+    "startedOn": "2025-12-15",
+    "description": "Cathode material contracts have repriced sharply upward, squeezing cell supply commitments and pushing allocation toward higher-volume customers.",
+    "countries": ["KR", "CN"]
+  },
+  {
+    "id": "risk_008",
+    "title": "Labour Strike - Northern Border Crossings",
+    "type": "LABOUR",
+    "severity": "LOW",
+    "status": "MONITORING",
+    "startedOn": "2026-02-20",
+    "description": "Industrial action at cross-border freight terminals is delaying road shipments of assembled sub-modules by several days.",
+    "countries": ["MX"]
+  }
+]
