@@ -11,7 +11,6 @@ components and finished products.
 - **Live demo:** https://graph-database-application-ruby.vercel.app
 - **API:** https://graph-database-application-br7y.onrender.com
 - **Repository:** https://github.com/Jayakrishnan110/Graph-Database-Application
-- **Screen recording:** shared directly with the review team
 
 > The API is hosted on Render's free tier, which sleeps after ~15 minutes of
 > inactivity. The first request after an idle period takes 30–50 seconds while
@@ -77,7 +76,7 @@ joined back through parts and products, with the recursion depth, cycle
 protection and hop counting all hand-rolled — and re-written again the moment
 someone wants the answer from the opposite direction.
 
-In Cypher the traversal *is* the query:
+In Cypher the traversal _is_ the query:
 
 ```cypher
 MATCH (risk:RiskEvent { id: $riskId })-[:AFFECTS]->(country:Country)
@@ -110,23 +109,23 @@ The effect is measurable. Below is the number of products each risk event
 reaches as the `DEPENDS_ON` bound is widened — the same query, one parameter
 changed:
 
-| Risk event | depth 0 | depth 1 | depth 2 |
-| --- | --- | --- | --- |
-| Export Control Restrictions (CN) | **0** | 12 | 12 |
-| Battery Material Price Shock (KR, CN) | **0** | 12 | 12 |
-| Semiconductor Fabrication Slowdown (TW, KR) | **3** | 12 | 12 |
-| Regional Earthquake — East Asia (TW, JP) | **3** | 12 | 12 |
-| Regional Power Shortage (VN, CN) | 6 | 12 | 12 |
-| Shipping Disruption — Malacca (SG, MY) | 12 | 12 | 12 |
-| Labour Strike — Northern Border (MX) | 9 | 9 | 9 |
+| Risk event                                  | depth 0 | depth 1 | depth 2 |
+| ------------------------------------------- | ------- | ------- | ------- |
+| Export Control Restrictions (CN)            | **0**   | 12      | 12      |
+| Battery Material Price Shock (KR, CN)       | **0**   | 12      | 12      |
+| Semiconductor Fabrication Slowdown (TW, KR) | **3**   | 12      | 12      |
+| Regional Earthquake — East Asia (TW, JP)    | **3**   | 12      | 12      |
+| Regional Power Shortage (VN, CN)            | 6       | 12      | 12      |
+| Shipping Disruption — Malacca (SG, MY)      | 12      | 12      | 12      |
+| Labour Strike — Northern Border (MX)        | 9       | 9       | 9       |
 
 Read the top two rows: stop at direct suppliers and an export-control regime
-looks like a *nothing* event. Walk one dependency hop and it touches the entire
+looks like a _nothing_ event. Walk one dependency hop and it touches the entire
 catalogue. That gap is the case for a graph database, and it is exactly what the
 depth control on every analysis screen lets you see.
 
 The bottom two rows are the control: a shipping-hub disruption hits directly
-because the hubs *are* the tier-1 suppliers, and a border strike stays shallow.
+because the hubs _are_ the tier-1 suppliers, and a border strike stays shallow.
 Depth is not uniformly magic — it matters precisely where the dependency chain
 is long.
 
@@ -351,7 +350,7 @@ ORDER BY affectedProducts DESC, soleSourcedParts DESC, supplier.reliabilityScore
 LIMIT $limit
 ```
 
-Walking *up* through `DEPENDS_ON` is what separates this from a purchasing
+Walking _up_ through `DEPENDS_ON` is what separates this from a purchasing
 report: a wafer foundry that appears on no bill of materials still surfaces here
 with every product that transitively depends on it. `soleSourcedParts` counts
 parts that reach the supplier through a 100%-allocation link — the definition of
@@ -401,13 +400,13 @@ because this is an analysis tool, not an admin console.
 
 ### Backend layering
 
-| Layer | Responsibility |
-| --- | --- |
-| `routes/` | URL → controller. Declarative, no logic. |
-| `controllers/` | Parse and bound query parameters, call one service, shape the envelope. |
-| `services/` | Domain logic: exposure scoring, roll-ups, graph assembly. No Cypher. |
-| `repositories/` | Cypher only. Every statement parameterised. |
-| `config/database.js` | One shared driver, one session per query, driver-error translation. |
+| Layer                | Responsibility                                                          |
+| -------------------- | ----------------------------------------------------------------------- |
+| `routes/`            | URL → controller. Declarative, no logic.                                |
+| `controllers/`       | Parse and bound query parameters, call one service, shape the envelope. |
+| `services/`          | Domain logic: exposure scoring, roll-ups, graph assembly. No Cypher.    |
+| `repositories/`      | Cypher only. Every statement parameterised.                             |
+| `config/database.js` | One shared driver, one session per query, driver-error translation.     |
 
 The API returns a consistent envelope:
 
@@ -427,13 +426,26 @@ traversal results into a de-duplicated document React Flow can render directly:
 ```jsonc
 {
   "nodes": [
-    { "id": "prod_001", "type": "product", "label": "SmartHome Hub Pro",
-      "properties": { "sku": "SH-100", "exposure": "HIGH", "exposureScore": 89 } }
+    {
+      "id": "prod_001",
+      "type": "product",
+      "label": "SmartHome Hub Pro",
+      "properties": {
+        "sku": "SH-100",
+        "exposure": "HIGH",
+        "exposureScore": 89,
+      },
+    },
   ],
   "edges": [
-    { "id": "prod_001|REQUIRES|part_001", "source": "prod_001", "target": "part_001",
-      "type": "REQUIRES", "properties": { "quantity": 1, "critical": true } }
-  ]
+    {
+      "id": "prod_001|REQUIRES|part_001",
+      "source": "prod_001",
+      "target": "part_001",
+      "type": "REQUIRES",
+      "properties": { "quantity": 1, "critical": true },
+    },
+  ],
 }
 ```
 
@@ -562,24 +574,24 @@ only SupplyGraph-owned labels, never the whole database).
 
 ### `server/.env`
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `COGNODB_URI` | ✅ | `bolt+s://<instance>.databases.cognodb.cloud` |
-| `COGNODB_USERNAME` | ✅ | Generated username, normally `cognodb` |
-| `COGNODB_PASSWORD` | ✅ | Shown once at instance creation |
-| `COGNODB_DATABASE` | — | Named database, if the instance exposes more than one |
-| `PORT` | — | Default `5000` |
-| `NODE_ENV` | — | `development` \| `production` |
-| `CLIENT_URL` | — | Comma-separated list of allowed CORS origins |
-| `COGNODB_POOL_SIZE` | — | Connection pool size, default `20` |
-| `COGNODB_CONNECTION_TIMEOUT_MS` | — | Default `10000` |
-| `COGNODB_TX_RETRY_MS` | — | Default `4000` |
+| Variable                        | Required | Description                                           |
+| ------------------------------- | -------- | ----------------------------------------------------- |
+| `COGNODB_URI`                   | ✅       | `bolt+s://<instance>.databases.cognodb.cloud`         |
+| `COGNODB_USERNAME`              | ✅       | Generated username, normally `cognodb`                |
+| `COGNODB_PASSWORD`              | ✅       | Shown once at instance creation                       |
+| `COGNODB_DATABASE`              | —        | Named database, if the instance exposes more than one |
+| `PORT`                          | —        | Default `5000`                                        |
+| `NODE_ENV`                      | —        | `development` \| `production`                         |
+| `CLIENT_URL`                    | —        | Comma-separated list of allowed CORS origins          |
+| `COGNODB_POOL_SIZE`             | —        | Connection pool size, default `20`                    |
+| `COGNODB_CONNECTION_TIMEOUT_MS` | —        | Default `10000`                                       |
+| `COGNODB_TX_RETRY_MS`           | —        | Default `4000`                                        |
 
 ### `client/.env.local`
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | ✅ | Base URL of the API, e.g. `http://localhost:5000` |
+| Variable              | Required | Description                                       |
+| --------------------- | -------- | ------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | ✅       | Base URL of the API, e.g. `http://localhost:5000` |
 
 The server refuses to start if the three required database variables are
 missing, and prints exactly which ones. `.env` is gitignored; `.env.example` is
@@ -591,24 +603,24 @@ committed.
 
 All endpoints are `GET` and return the `{ success, data }` envelope.
 
-| Endpoint | Description |
-| --- | --- |
-| `/api/health` | Service + live database connectivity (503 when unreachable) |
-| `/api/dashboard` | Counts, exposure ranking, critical suppliers, risk feed — one request |
-| `/api/products` | Product catalogue with sourcing footprint |
-| `/api/products/:id/dependencies?depth=` | BOM, upstream tiers, risk exposure, subgraph |
-| `/api/suppliers` | Supplier directory |
-| `/api/suppliers/critical?limit=&depth=` | Ranked by transitive product reach |
-| `/api/suppliers/:id` | Supplier profile |
-| `/api/suppliers/:id/impact?depth=` | Downstream blast radius |
-| `/api/countries` | Countries with supplier and risk counts |
-| `/api/risks` | Risk watchlist with live impact counts |
-| `/api/risks/:id/impact?depth=` | **Flagship** — blast radius, ranked products, subgraph |
-| `/api/graph/network?riskId=&productId=&country=&depth=` | Explorer data |
-| `/api/graph/neighbours/:id?limit=` | One-hop expansion for a node |
-| `/api/graph/schema` | Label and relationship counts |
-| `/api/paths?productId=&supplierId=&maxHops=` | Dependency path finder |
-| `/api/search?q=` | Cross-label free-text lookup |
+| Endpoint                                                | Description                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `/api/health`                                           | Service + live database connectivity (503 when unreachable)           |
+| `/api/dashboard`                                        | Counts, exposure ranking, critical suppliers, risk feed — one request |
+| `/api/products`                                         | Product catalogue with sourcing footprint                             |
+| `/api/products/:id/dependencies?depth=`                 | BOM, upstream tiers, risk exposure, subgraph                          |
+| `/api/suppliers`                                        | Supplier directory                                                    |
+| `/api/suppliers/critical?limit=&depth=`                 | Ranked by transitive product reach                                    |
+| `/api/suppliers/:id`                                    | Supplier profile                                                      |
+| `/api/suppliers/:id/impact?depth=`                      | Downstream blast radius                                               |
+| `/api/countries`                                        | Countries with supplier and risk counts                               |
+| `/api/risks`                                            | Risk watchlist with live impact counts                                |
+| `/api/risks/:id/impact?depth=`                          | **Flagship** — blast radius, ranked products, subgraph                |
+| `/api/graph/network?riskId=&productId=&country=&depth=` | Explorer data                                                         |
+| `/api/graph/neighbours/:id?limit=`                      | One-hop expansion for a node                                          |
+| `/api/graph/schema`                                     | Label and relationship counts                                         |
+| `/api/paths?productId=&supplierId=&maxHops=`            | Dependency path finder                                                |
+| `/api/search?q=`                                        | Cross-label free-text lookup                                          |
 
 `depth` is bounded to `0–5` and `maxHops` to `1–6`; anything outside returns
 `400 INVALID_REQUEST` rather than being silently clamped.
@@ -617,7 +629,7 @@ All endpoints are `GET` and return the `{ success, data }` envelope.
 
 ## How exposure is scored
 
-The graph says *whether* a product is reachable from a disruption. It does not
+The graph says _whether_ a product is reachable from a disruption. It does not
 say how badly it would hurt. `server/src/utils/riskScoring.js` turns the facts
 found along each traversal path into a 0–100 score:
 
@@ -641,7 +653,7 @@ A product's exposure is its **worst** path, not the average — one broken
 sole-source line stops the build regardless of how healthy the rest of the bill
 of materials is. The worst path alone still leaves ties, though, because several
 products share the same worst component. So a capped **breadth premium** of up
-to 10 separates them, measured in *distinct exposed components*:
+to 10 separates them, measured in _distinct exposed components_:
 
 ```
 exposure = worstPathScore + min(10, (distinctExposedParts − 1) × 2)
