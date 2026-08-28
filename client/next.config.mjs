@@ -13,7 +13,10 @@ const projectRoot = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  outputFileTracingRoot: projectRoot
+  outputFileTracingRoot: projectRoot,
+  // The floating Next.js dev badge overlaps the bottom-left of the UI and lands
+  // in screen recordings and screenshots. It never ships to production anyway.
+  devIndicators: false
 };
 
 export default nextConfig;
